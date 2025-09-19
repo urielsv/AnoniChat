@@ -123,6 +123,58 @@ The following integration patterns define how bounded contexts interact:
 - Media Storage: Standard file upload and storage
 - Voice Communication: WebRTC implementation
 
+## Ubiquitous Language
+
+### Cross-Context Terms
+
+- **User** - Anonymous participant identified by temporary handle
+- **Room** - Chat space for communication between users
+- **Session** - Time-limited authentication period
+- **Token** - Cryptographic identifier for session validation
+
+### Identity & Access Context
+
+- **Anonymous Identity** - Temporary user identification without personal data collection
+- **Session Token** - Cryptographic proof of authenticated session
+- **User Handle** - Unique display identifier (e.g., "User_A7X9")
+- **Authentication Session** - Temporary access period with optional password
+
+### Room Management Context
+
+- **Quick Room** - Chat space destroyed when last user disconnects
+- **Persistent Room** - Chat space that survives user disconnections
+- **Room Code** - Unique alphanumeric identifier for room access
+- **Room Owner** - User who created the room with administrative privileges
+- **Room Capacity** - Maximum concurrent user limit
+
+### Real-time Messaging Context
+
+- **Encrypted Message** - Client-side encrypted communication payload
+- **Message Thread** - Chronological sequence of room messages
+- **Message Status** - Delivery confirmation state
+- **E2E Encryption** - End-to-end encryption performed client-side
+
+### Media Storage Context
+
+- **Media Asset** - Uploaded file with associated metadata
+- **Temporary URL** - Time-limited download link with automatic expiration
+- **Upload Session** - Secure file transfer process with validation
+- **Asset Metadata** - File properties including size, type, and hash
+
+### Voice Communication Context
+
+- **WebRTC Session** - Peer-to-peer voice connection instance
+- **Signaling Message** - Connection coordination data for WebRTC setup
+- **Voice Channel** - Audio communication pathway within room
+- **Peer Connection** - Direct connection between two users
+
+### Event Notification Context
+
+- **Real-time Event** - System occurrence requiring immediate user notification
+- **User Presence** - Current connection status and activity state
+- **Notification Channel** - WebSocket connection for live updates
+- **Event Subscription** - User registration for specific event types
+
 ## Context Map
 
 The complete context map showing service boundaries and integration patterns is available in the [system architecture diagram](./diagrams/context-map.png).
